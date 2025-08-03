@@ -1,0 +1,5 @@
+com\mycompany\sorting\resources\JakartaEE10Resource.class
+DbCon\Connection1.class
+loginServlet\Register.class
+com\mycompany\sorting\JakartaRestConfiguration.class
+loginServlet\login.class

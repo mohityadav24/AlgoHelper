@@ -1,0 +1,1401 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph and String Algorithms - AVER</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 20px;
+      background: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+     color: white;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    nav {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 12px;
+      text-decoration: none;
+            color: #66a6ff;
+      font-weight: 600;
+    }
+    nav a:hover {
+          color: white;
+      text-decoration: underline;
+    }
+    .algorithm {
+      background: #ffffff;
+      margin-bottom: 40px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .algorithm img {
+      max-width: 100%;
+      height: auto;
+      margin: 15px 0;
+      border-radius: 8px;
+    }
+    h2 {
+        color: #66a6ff;
+    }
+    
+    .algorithm p{
+       color: black;  
+    }
+    details {
+      margin-top: 10px;
+      background-color: #f0f7f5;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1em;
+      color: #66a6ff;
+    }
+    pre {
+           color: #004d40;
+      background-color: #f0f7f5;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    code {
+      font-family: 'Courier New', Courier, monospace;
+    }
+    
+    .algo-carousel {
+  position: relative;
+  max-width: 600px;
+  margin: 30px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.carousel-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.carousel-track img {
+  width: 100%;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+
+.carousel-buttons {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.carousel-buttons button {
+  background-color: #66a6ff;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  font-size: 18px;
+  border-radius: 6px;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.carousel-buttons button:hover {
+  background-color: #4f87e2;
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Important Algorithms</h1>
+  <p>Understanding Core Algorithms Beyond Searching and Sorting - AVER Style</p>
+</header>
+
+<nav>
+  <a href="#kruskal">Kruskal's Algorithm</a>
+  <a href="#floyd-warshall">Floyd Warshall</a>
+  <a href="#bellman-ford">Bellman-Ford</a>
+  <a href="#dj">Dijkstra's Algorithm</a>
+</nav>
+
+<!-- KRUSKAL -->
+<section class="algorithm" id="kruskal">
+  <h2>Kruskal's Algorithm</h2>
+  <p>
+  Kruskal's algorithm finds a minimum spanning tree for a connected weighted graph by sorting edges and picking the smallest weight edge without forming a cycle.
+  </p>
+
+ <div class="algo-carousel">
+  <div class="carousel-container">
+    <div class="carousel-track" id="carousel-track-dijkstra">
+  <img src="ks1.webp" alt="Step 1" />
+<img src="ks2.webp" alt="Step 2" />
+<img src="ks3.webp" alt="Step 3" />
+<img src="ks4.webp" alt="Step 4" />
+<img src="ks5.webp" alt="Step 5" />
+<img src="ks6.webp" alt="Step 6" />
+<img src="ks7.webp" alt="Step 7" />
+<img src="ks8.webp" alt="Step 8" />
+<img src="ks9.webp" alt="Step 9" />
+<img src="ks10.webp" alt="Step 10" />
+    </div>
+  </div>
+  <div class="carousel-buttons">
+    <button onclick="moveCarousel('carousel-track-dijkstra', -1)">⟨</button>
+    <button onclick="moveCarousel('carousel-track-dijkstra', 1)">⟩</button>
+  </div>
+</div>
+
+  
+
+  <details>
+    <summary>Python Code</summary>
+    <pre><code>
+# Kruskal's algorithm in Python
+
+
+class Graph:
+    def __init__(self, vertices):
+        self.V = vertices
+        self.graph = []
+
+    def add_edge(self, u, v, w):
+        self.graph.append([u, v, w])
+
+    # Search function
+
+    def find(self, parent, i):
+        if parent[i] == i:
+            return i
+        return self.find(parent, parent[i])
+
+    def apply_union(self, parent, rank, x, y):
+        xroot = self.find(parent, x)
+        yroot = self.find(parent, y)
+        if rank[xroot] < rank[yroot]:
+            parent[xroot] = yroot
+        elif rank[xroot] > rank[yroot]:
+            parent[yroot] = xroot
+        else:
+            parent[yroot] = xroot
+            rank[xroot] += 1
+
+    #  Applying Kruskal algorithm
+    def kruskal_algo(self):
+        result = []
+        i, e = 0, 0
+        self.graph = sorted(self.graph, key=lambda item: item[2])
+        parent = []
+        rank = []
+        for node in range(self.V):
+            parent.append(node)
+            rank.append(0)
+        while e < self.V - 1:
+            u, v, w = self.graph[i]
+            i = i + 1
+            x = self.find(parent, u)
+            y = self.find(parent, v)
+            if x != y:
+                e = e + 1
+                result.append([u, v, w])
+                self.apply_union(parent, rank, x, y)
+        for u, v, weight in result:
+            print("%d - %d: %d" % (u, v, weight))
+
+
+g = Graph(6)
+g.add_edge(0, 1, 4)
+g.add_edge(0, 2, 4)
+g.add_edge(1, 2, 2)
+g.add_edge(1, 0, 4)
+g.add_edge(2, 0, 4)
+g.add_edge(2, 1, 2)
+g.add_edge(2, 3, 3)
+g.add_edge(2, 5, 2)
+g.add_edge(2, 4, 4)
+g.add_edge(3, 2, 3)
+g.add_edge(3, 4, 3)
+g.add_edge(4, 2, 4)
+g.add_edge(4, 3, 3)
+g.add_edge(5, 2, 2)
+g.add_edge(5, 4, 3)
+g.kruskal_algo()
+
+    </code></pre>
+  </details>
+  
+  <details>
+    <summary>C++ Code</summary>
+    <pre><code
+
+// Kruskal's algorithm in C++
+
+#include <algorithm>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+#define edge pair<int, int>
+
+class Graph {
+   private:
+  vector<pair<int, edge> > G;  // graph
+  vector<pair<int, edge> > T;  // mst
+  int *parent;
+  int V;  // number of vertices/nodes in graph
+   public:
+  Graph(int V);
+  void AddWeightedEdge(int u, int v, int w);
+  int find_set(int i);
+  void union_set(int u, int v);
+  void kruskal();
+  void print();
+};
+Graph::Graph(int V) {
+  parent = new int[V];
+
+  //i 0 1 2 3 4 5
+  //parent[i] 0 1 2 3 4 5
+  for (int i = 0; i < V; i++)
+    parent[i] = i;
+
+  G.clear();
+  T.clear();
+}
+void Graph::AddWeightedEdge(int u, int v, int w) {
+  G.push_back(make_pair(w, edge(u, v)));
+}
+int Graph::find_set(int i) {
+  // If i is the parent of itself
+  if (i == parent[i])
+    return i;
+  else
+    // Else if i is not the parent of itself
+    // Then i is not the representative of his set,
+    // so we recursively call Find on its parent
+    return find_set(parent[i]);
+}
+
+void Graph::union_set(int u, int v) {
+  parent[u] = parent[v];
+}
+void Graph::kruskal() {
+  int i, uRep, vRep;
+  sort(G.begin(), G.end());  // increasing weight
+  for (i = 0; i < G.size(); i++) {
+    uRep = find_set(G[i].second.first);
+    vRep = find_set(G[i].second.second);
+    if (uRep != vRep) {
+      T.push_back(G[i]);  // add to tree
+      union_set(uRep, vRep);
+    }
+  }
+}
+void Graph::print() {
+  cout << "Edge :"
+     << " Weight" << endl;
+  for (int i = 0; i < T.size(); i++) {
+    cout << T[i].second.first << " - " << T[i].second.second << " : "
+       << T[i].first;
+    cout << endl;
+  }
+}
+int main() {
+  Graph g(6);
+  g.AddWeightedEdge(0, 1, 4);
+  g.AddWeightedEdge(0, 2, 4);
+  g.AddWeightedEdge(1, 2, 2);
+  g.AddWeightedEdge(1, 0, 4);
+  g.AddWeightedEdge(2, 0, 4);
+  g.AddWeightedEdge(2, 1, 2);
+  g.AddWeightedEdge(2, 3, 3);
+  g.AddWeightedEdge(2, 5, 2);
+  g.AddWeightedEdge(2, 4, 4);
+  g.AddWeightedEdge(3, 2, 3);
+  g.AddWeightedEdge(3, 4, 3);
+  g.AddWeightedEdge(4, 2, 4);
+  g.AddWeightedEdge(4, 3, 3);
+  g.AddWeightedEdge(5, 2, 2);
+  g.AddWeightedEdge(5, 4, 3);
+  g.kruskal();
+  g.print();
+  return 0;
+}
+    </code></pre>
+  </details>
+  
+  <details>
+    <summary>JAVA Code</summary>
+    <pre><code
+// Kruskal's algorithm in Java
+
+import java.util.*;
+
+class Graph {
+  class Edge implements Comparable<Edge> {
+    int src, dest, weight;
+
+    public int compareTo(Edge compareEdge) {
+      return this.weight - compareEdge.weight;
+    }
+  };
+
+  // Union
+  class subset {
+    int parent, rank;
+  };
+
+  int vertices, edges;
+  Edge edge[];
+
+  // Graph creation
+  Graph(int v, int e) {
+    vertices = v;
+    edges = e;
+    edge = new Edge[edges];
+    for (int i = 0; i < e; ++i)
+      edge[i] = new Edge();
+  }
+
+  int find(subset subsets[], int i) {
+    if (subsets[i].parent != i)
+      subsets[i].parent = find(subsets, subsets[i].parent);
+    return subsets[i].parent;
+  }
+
+  void Union(subset subsets[], int x, int y) {
+    int xroot = find(subsets, x);
+    int yroot = find(subsets, y);
+
+    if (subsets[xroot].rank < subsets[yroot].rank)
+      subsets[xroot].parent = yroot;
+    else if (subsets[xroot].rank > subsets[yroot].rank)
+      subsets[yroot].parent = xroot;
+    else {
+      subsets[yroot].parent = xroot;
+      subsets[xroot].rank++;
+    }
+  }
+
+  // Applying Krushkal Algorithm
+  void KruskalAlgo() {
+    Edge result[] = new Edge[vertices];
+    int e = 0;
+    int i = 0;
+    for (i = 0; i < vertices; ++i)
+      result[i] = new Edge();
+
+    // Sorting the edges
+    Arrays.sort(edge);
+    subset subsets[] = new subset[vertices];
+    for (i = 0; i < vertices; ++i)
+      subsets[i] = new subset();
+
+    for (int v = 0; v < vertices; ++v) {
+      subsets[v].parent = v;
+      subsets[v].rank = 0;
+    }
+    i = 0;
+    while (e < vertices - 1) {
+      Edge next_edge = new Edge();
+      next_edge = edge[i++];
+      int x = find(subsets, next_edge.src);
+      int y = find(subsets, next_edge.dest);
+      if (x != y) {
+        result[e++] = next_edge;
+        Union(subsets, x, y);
+      }
+    }
+    for (i = 0; i < e; ++i)
+      System.out.println(result[i].src + " - " + result[i].dest + ": " + result[i].weight);
+  }
+
+  public static void main(String[] args) {
+    int vertices = 6; // Number of vertices
+    int edges = 8; // Number of edges
+    Graph G = new Graph(vertices, edges);
+
+    G.edge[0].src = 0;
+    G.edge[0].dest = 1;
+    G.edge[0].weight = 4;
+
+    G.edge[1].src = 0;
+    G.edge[1].dest = 2;
+    G.edge[1].weight = 4;
+
+    G.edge[2].src = 1;
+    G.edge[2].dest = 2;
+    G.edge[2].weight = 2;
+
+    G.edge[3].src = 2;
+    G.edge[3].dest = 3;
+    G.edge[3].weight = 3;
+
+    G.edge[4].src = 2;
+    G.edge[4].dest = 5;
+    G.edge[4].weight = 2;
+
+    G.edge[5].src = 2;
+    G.edge[5].dest = 4;
+    G.edge[5].weight = 4;
+
+    G.edge[6].src = 3;
+    G.edge[6].dest = 4;
+    G.edge[6].weight = 3;
+
+    G.edge[7].src = 5;
+    G.edge[7].dest = 4;
+    G.edge[7].weight = 3;
+    G.KruskalAlgo();
+  }
+}    </code></pre>
+  </details>
+</section>
+
+<!-- FLOYD WARSHALL -->
+<section class="algorithm" id="floyd-warshall">
+  <h2>Floyd Warshall Algorithm</h2>
+  <p>Floyd Warshall algorithm finds shortest paths between all pairs of vertices in a weighted graph (including graphs with negative weights).</p>
+
+
+
+ <div class="algo-carousel">
+  <div class="carousel-container">
+    <div class="carousel-track" id="carousel-track-Floyd">
+        
+  <img src="f1.webp" alt="Step 1" />
+<img src="f2.webp" alt="Step 2" />
+<img src="f3.webp" alt="Step 3" />
+<img src="f4.webp" alt="Step 4" />
+<img src="f5.webp" alt="Step 5" />
+<img src="f6.webp" alt="Step 6" />
+<img src="f7.webp" alt="Step 7" />
+
+    </div>
+  </div>
+
+     
+  <div class="carousel-buttons">
+    <button onclick="moveCarousel('carousel-track-Floyd', -1)">⟨</button>
+    <button onclick="moveCarousel('carousel-track-Floyd', 1)">⟩</button>
+  </div>
+</div>
+  
+  <details>
+    <summary>Python Code</summary>
+    <pre><code>
+# Floyd Warshall Algorithm in python
+
+
+# The number of vertices
+nV = 4
+
+INF = 999
+
+
+# Algorithm implementation
+def floyd_warshall(G):
+    distance = list(map(lambda i: list(map(lambda j: j, i)), G))
+
+    # Adding vertices individually
+    for k in range(nV):
+        for i in range(nV):
+            for j in range(nV):
+                distance[i][j] = min(distance[i][j], distance[i][k] + distance[k][j])
+    print_solution(distance)
+
+
+# Printing the solution
+def print_solution(distance):
+    for i in range(nV):
+        for j in range(nV):
+            if(distance[i][j] == INF):
+                print("INF", end=" ")
+            else:
+                print(distance[i][j], end="  ")
+        print(" ")
+
+
+G = [[0, 3, INF, 5],
+         [2, 0, INF, 4],
+         [INF, 1, 0, INF],
+         [INF, INF, 2, 0]]
+floyd_warshall(G)
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>C++ Code</summary>
+    <pre><code>
+// Floyd-Warshall Algorithm in C++
+
+#include <iostream>
+using namespace std;
+
+// defining the number of vertices
+#define nV 4
+
+#define INF 999
+
+void printMatrix(int matrix[][nV]);
+
+// Implementing floyd warshall algorithm
+void floydWarshall(int graph[][nV]) {
+  int matrix[nV][nV], i, j, k;
+
+  for (i = 0; i < nV; i++)
+    for (j = 0; j < nV; j++)
+      matrix[i][j] = graph[i][j];
+
+  // Adding vertices individually
+  for (k = 0; k < nV; k++) {
+    for (i = 0; i < nV; i++) {
+      for (j = 0; j < nV; j++) {
+        if (matrix[i][k] + matrix[k][j] < matrix[i][j])
+          matrix[i][j] = matrix[i][k] + matrix[k][j];
+      }
+    }
+  }
+  printMatrix(matrix);
+}
+
+void printMatrix(int matrix[][nV]) {
+  for (int i = 0; i < nV; i++) {
+    for (int j = 0; j < nV; j++) {
+      if (matrix[i][j] == INF)
+        printf("%4s", "INF");
+      else
+        printf("%4d", matrix[i][j]);
+    }
+    printf("\n");
+  }
+}
+
+int main() {
+  int graph[nV][nV] = {{0, 3, INF, 5},
+             {2, 0, INF, 4},
+             {INF, 1, 0, INF},
+             {INF, INF, 2, 0}};
+  floydWarshall(graph);
+}
+
+    </code></pre>
+  </details>
+
+  <details>
+    <summary>Java Code</summary>
+    <pre><code>
+
+// Floyd Warshall Algorithm in Java
+
+class FloydWarshall {
+  final static int INF = 9999, nV = 4;
+
+  // Implementing floyd warshall algorithm
+  void floydWarshall(int graph[][]) {
+    int matrix[][] = new int[nV][nV];
+    int i, j, k;
+
+    for (i = 0; i < nV; i++)
+      for (j = 0; j < nV; j++)
+        matrix[i][j] = graph[i][j];
+
+    // Adding vertices individually
+    for (k = 0; k < nV; k++) {
+      for (i = 0; i < nV; i++) {
+        for (j = 0; j < nV; j++) {
+          if (matrix[i][k] + matrix[k][j] < matrix[i][j])
+            matrix[i][j] = matrix[i][k] + matrix[k][j];
+        }
+      }
+    }
+    printMatrix(matrix);
+  }
+
+  void printMatrix(int matrix[][]) {
+    for (int i = 0; i < nV; ++i) {
+      for (int j = 0; j < nV; ++j) {
+        if (matrix[i][j] == INF)
+          System.out.print("INF ");
+        else
+          System.out.print(matrix[i][j] + "  ");
+      }
+      System.out.println();
+    }
+  }
+
+  public static void main(String[] args) {
+    int graph[][] = { { 0, 3, INF, 5 }, { 2, 0, INF, 4 }, { INF, 1, 0, INF }, { INF, INF, 2, 0 } };
+    FloydWarshall a = new FloydWarshall();
+    a.floydWarshall(graph);
+  }
+}
+    </code></pre>
+  </details>
+</section>
+
+<!-- BELLMAN FORD -->
+<section class="algorithm" id="bellman-ford">
+  <h2>Bellman-Ford Algorithm</h2>
+  <p>Bellman-Ford algorithm computes shortest paths from a single source vertex to all other vertices in a weighted graph (handles negative weights).</p>
+
+   <div class="algo-carousel">
+  <div class="carousel-container">
+    <div class="carousel-track" id="carousel-track-Ball">
+  <img src="bf1.webp" alt="Step 1" />
+<img src="bf2.webp" alt="Step 2" />
+<img src="bf3.webp" alt="Step 3" />
+<img src="bf4.webp" alt="Step 4" />
+<img src="bf5.webp" alt="Step 5" />
+<img src="bf6.webp" alt="Step 6" />
+
+    </div>
+  </div>
+  <div class="carousel-buttons">
+    <button onclick="moveCarousel('carousel-track-Ball', -1)">⟨</button>
+    <button onclick="moveCarousel('carousel-track-Ball', 1)">⟩</button>
+  </div>
+</div>
+
+  <details>
+    <summary>Python Code</summary>
+    <pre><code>
+# Bellman Ford Algorithm in Python
+
+
+class Graph:
+
+    def __init__(self, vertices):
+        self.V = vertices   # Total number of vertices in the graph
+        self.graph = []     # Array of edges
+
+    # Add edges
+    def add_edge(self, s, d, w):
+        self.graph.append([s, d, w])
+
+    # Print the solution
+    def print_solution(self, dist):
+        print("Vertex Distance from Source")
+        for i in range(self.V - 1):
+            print("{0}\t\t{1}".format(i, dist[i]))
+
+    def bellman_ford(self, src):
+
+        # Step 1: fill the distance array and predecessor array
+        dist = [float("Inf")] * self.V
+        # Mark the source vertex
+        dist[src] = 0
+
+        # Step 2: relax edges |V| - 1 times
+        for _ in range(self.V - 1):
+            for s, d, w in self.graph:
+                if dist[s] != float("Inf") and dist[s] + w < dist[d]:
+                    dist[d] = dist[s] + w
+
+        # Step 3: detect negative cycle
+        # if value changes then we have a negative cycle in the graph
+        # and we cannot find the shortest distances
+        for s, d, w in self.graph:
+            if dist[s] != float("Inf") and dist[s] + w < dist[d]:
+                print("Graph contains negative weight cycle")
+                return
+
+        # No negative weight cycle found!
+        # Print the distance and predecessor array
+        self.print_solution(dist)
+
+
+g = Graph(5)
+g.add_edge(0, 1, 5)
+g.add_edge(0, 2, 4)
+g.add_edge(1, 3, 3)
+g.add_edge(2, 1, 6)
+g.add_edge(3, 2, 2)
+
+g.bellman_ford(0)
+    </code></pre>
+  </details>
+  
+   <details>
+    <summary>C++ Code</summary>
+    <pre><code>
+
+// Bellman Ford Algorithm in C++
+
+#include <bits/stdc++.h>
+
+// Struct for the edges of the graph
+struct Edge {
+  int u;  //start vertex of the edge
+  int v;  //end vertex of the edge
+  int w;  //w of the edge (u,v)
+};
+
+// Graph - it consists of edges
+struct Graph {
+  int V;        // Total number of vertices in the graph
+  int E;        // Total number of edges in the graph
+  struct Edge* edge;  // Array of edges
+};
+
+// Creates a graph with V vertices and E edges
+struct Graph* createGraph(int V, int E) {
+  struct Graph* graph = new Graph;
+  graph->V = V;  // Total Vertices
+  graph->E = E;  // Total edges
+
+  // Array of edges for graph
+  graph->edge = new Edge[E];
+  return graph;
+}
+
+// Printing the solution
+void printArr(int arr[], int size) {
+  int i;
+  for (i = 0; i < size - 1; i++) {
+    printf("%d ", arr[i]);
+  }
+  printf("\n");
+}
+
+void BellmanFord(struct Graph* graph, int u) {
+  int V = graph->V;
+  int E = graph->E;
+  int dist[V];
+
+  // Step 1: fill the distance array and predecessor array
+  for (int i = 0; i < V; i++)
+    dist[i] = INT_MAX;
+
+  // Mark the source vertex
+  dist[u] = 0;
+
+  // Step 2: relax edges |V| - 1 times
+  for (int i = 1; i <= V - 1; i++) {
+    for (int j = 0; j < E; j++) {
+      // Get the edge data
+      int u = graph->edge[j].u;
+      int v = graph->edge[j].v;
+      int w = graph->edge[j].w;
+      if (dist[u] != INT_MAX && dist[u] + w < dist[v])
+        dist[v] = dist[u] + w;
+    }
+  }
+
+  // Step 3: detect negative cycle
+  // if value changes then we have a negative cycle in the graph
+  // and we cannot find the shortest distances
+  for (int i = 0; i < E; i++) {
+    int u = graph->edge[i].u;
+    int v = graph->edge[i].v;
+    int w = graph->edge[i].w;
+    if (dist[u] != INT_MAX && dist[u] + w < dist[v]) {
+      printf("Graph contains negative w cycle");
+      return;
+    }
+  }
+
+  // No negative weight cycle found!
+  // Print the distance and predecessor array
+  printArr(dist, V);
+
+  return;
+}
+
+int main() {
+  // Create a graph
+  int V = 5;  // Total vertices
+  int E = 5;  // Total edges
+
+  // Array of edges for graph
+  struct Graph* graph = createGraph(V, E);
+
+  //------- adding the edges of the graph
+  /*
+		edge(u, v)
+		where 	u = start vertex of the edge (u,v)
+				v = end vertex of the edge (u,v)
+		
+		w is the weight of the edge (u,v)
+	*/
+
+  //edge 0 --> 1
+  graph->edge[0].u = 0;
+  graph->edge[0].v = 1;
+  graph->edge[0].w = 5;
+
+  //edge 0 --> 2
+  graph->edge[1].u = 0;
+  graph->edge[1].v = 2;
+  graph->edge[1].w = 4;
+
+  //edge 1 --> 3
+  graph->edge[2].u = 1;
+  graph->edge[2].v = 3;
+  graph->edge[2].w = 3;
+
+  //edge 2 --> 1
+  graph->edge[3].u = 2;
+  graph->edge[3].v = 1;
+  graph->edge[3].w = 6;
+
+  //edge 3 --> 2
+  graph->edge[4].u = 3;
+  graph->edge[4].v = 2;
+  graph->edge[4].w = 2;
+
+  BellmanFord(graph, 0);  //0 is the source vertex
+
+  return 0;
+}
+    </code></pre>
+  </details>
+  
+   <details>
+    <summary>Java Code</summary>
+    <pre><code>
+
+// Bellman Ford Algorithm in Java
+
+class CreateGraph {
+
+  // CreateGraph - it consists of edges
+  class CreateEdge {
+    int s, d, w;
+
+    CreateEdge() {
+      s = d = w = 0;
+    }
+  };
+
+  int V, E;
+  CreateEdge edge[];
+
+  // Creates a graph with V vertices and E edges
+  CreateGraph(int v, int e) {
+    V = v;
+    E = e;
+    edge = new CreateEdge[e];
+    for (int i = 0; i < e; ++i)
+      edge[i] = new CreateEdge();
+  }
+
+  void BellmanFord(CreateGraph graph, int s) {
+    int V = graph.V, E = graph.E;
+    int dist[] = new int[V];
+
+    // Step 1: fill the distance array and predecessor array
+    for (int i = 0; i < V; ++i)
+      dist[i] = Integer.MAX_VALUE;
+
+    // Mark the source vertex
+    dist[s] = 0;
+
+    // Step 2: relax edges |V| - 1 times
+    for (int i = 1; i < V; ++i) {
+      for (int j = 0; j < E; ++j) {
+        // Get the edge data
+        int u = graph.edge[j].s;
+        int v = graph.edge[j].d;
+        int w = graph.edge[j].w;
+        if (dist[u] != Integer.MAX_VALUE && dist[u] + w < dist[v])
+          dist[v] = dist[u] + w;
+      }
+    }
+
+    // Step 3: detect negative cycle
+    // if value changes then we have a negative cycle in the graph
+    // and we cannot find the shortest distances
+    for (int j = 0; j < E; ++j) {
+      int u = graph.edge[j].s;
+      int v = graph.edge[j].d;
+      int w = graph.edge[j].w;
+      if (dist[u] != Integer.MAX_VALUE && dist[u] + w < dist[v]) {
+        System.out.println("CreateGraph contains negative w cycle");
+        return;
+      }
+    }
+
+    // No negative w cycle found!
+    // Print the distance and predecessor array
+    printSolution(dist, V);
+  }
+
+  // Print the solution
+  void printSolution(int dist[], int V) {
+    System.out.println("Vertex Distance from Source");
+    for (int i = 0; i < V - 1; ++i)
+      System.out.println(i + "\t\t" + dist[i]);
+  }
+
+  public static void main(String[] args) {
+    int V = 5; // Total vertices
+    int E = 5; // Total Edges
+
+    CreateGraph graph = new CreateGraph(V, E);
+
+    // edge 0 --> 1
+    graph.edge[0].s = 0;
+    graph.edge[0].d = 1;
+    graph.edge[0].w = 5;
+
+    // edge 0 --> 2
+    graph.edge[1].s = 0;
+    graph.edge[1].d = 2;
+    graph.edge[1].w = 4;
+
+    // edge 1 --> 3
+    graph.edge[2].s = 1;
+    graph.edge[2].d = 3;
+    graph.edge[2].w = 3;
+
+    // edge 2 --> 1
+    graph.edge[3].s = 2;
+    graph.edge[3].d = 1;
+    graph.edge[3].w = 6;
+
+    // edge 3 --> 2
+    graph.edge[4].s = 3;
+    graph.edge[4].d = 2;
+    graph.edge[4].w = 2;
+
+    graph.BellmanFord(graph, 0); // 0 is the source vertex
+  }
+}
+    </code></pre>
+  </details>
+  
+</section>
+
+
+<!-- Dijkstra's Algorithm -->
+<section class="algorithm" id="dj">
+  <h2> Dijkstra's Algorithm</h2>
+  <p>The Knuth–Morris–Pratt (KMP) algorithm searches for occurrences of a "word" within a "text" efficiently.</p>
+  
+  <div class="algo-carousel">
+  <div class="carousel-container">
+    <div class="carousel-track" id="carousel-track-D">
+  <img src="d2.png" alt="Step 1" />
+<img src="d3.png" alt="Step 2" />
+<img src="d4.jpg" alt="Step 3" />
+<img src="d5.png" alt="Step 4" />
+<img src="d6.png" alt="Step 5" />
+
+
+    </div>
+  </div>
+  <div class="carousel-buttons">
+    <button onclick="moveCarousel('carousel-track-D', -1)">⟨</button>
+    <button onclick="moveCarousel('carousel-track-D', 1)">⟩</button>
+  </div>
+</div>
+
+  <details>
+    <summary>Python Code</summary>
+    <pre><code>
+
+# Dijkstra's Algorithm in Python
+
+
+import sys
+
+# Providing the graph
+vertices = [[0, 0, 1, 1, 0, 0, 0],
+            [0, 0, 1, 0, 0, 1, 0],
+            [1, 1, 0, 1, 1, 0, 0],
+            [1, 0, 1, 0, 0, 0, 1],
+            [0, 0, 1, 0, 0, 1, 0],
+            [0, 1, 0, 0, 1, 0, 1],
+            [0, 0, 0, 1, 0, 1, 0]]
+
+edges = [[0, 0, 1, 2, 0, 0, 0],
+         [0, 0, 2, 0, 0, 3, 0],
+         [1, 2, 0, 1, 3, 0, 0],
+         [2, 0, 1, 0, 0, 0, 1],
+         [0, 0, 3, 0, 0, 2, 0],
+         [0, 3, 0, 0, 2, 0, 1],
+         [0, 0, 0, 1, 0, 1, 0]]
+
+# Find which vertex is to be visited next
+def to_be_visited():
+    global visited_and_distance
+    v = -10
+    for index in range(num_of_vertices):
+        if visited_and_distance[index][0] == 0 \
+            and (v < 0 or visited_and_distance[index][1] <=
+                 visited_and_distance[v][1]):
+            v = index
+    return v
+
+
+num_of_vertices = len(vertices[0])
+
+visited_and_distance = [[0, 0]]
+for i in range(num_of_vertices-1):
+    visited_and_distance.append([0, sys.maxsize])
+
+for vertex in range(num_of_vertices):
+
+    # Find next vertex to be visited
+    to_visit = to_be_visited()
+    for neighbor_index in range(num_of_vertices):
+
+        # Updating new distances
+        if vertices[to_visit][neighbor_index] == 1 and \
+                visited_and_distance[neighbor_index][0] == 0:
+            new_distance = visited_and_distance[to_visit][1] \
+                + edges[to_visit][neighbor_index]
+            if visited_and_distance[neighbor_index][1] > new_distance:
+                visited_and_distance[neighbor_index][1] = new_distance
+        
+        visited_and_distance[to_visit][0] = 1
+
+i = 0
+
+# Printing the distance
+for distance in visited_and_distance:
+    print("Distance of ", chr(ord('a') + i),
+          " from source vertex: ", distance[1])
+    i = i + 1
+
+    </code></pre>
+  </details>
+  
+    <details>
+    <summary>C++ Code</summary>
+    <pre><code>
+
+// Dijkstra's Algorithm in C++
+
+#include <iostream>
+#include <vector>
+
+#define INT_MAX 10000000
+
+using namespace std;
+
+void DijkstrasTest();
+
+int main() {
+  DijkstrasTest();
+  return 0;
+}
+
+class Node;
+class Edge;
+
+void Dijkstras();
+vector<Node*>* AdjacentRemainingNodes(Node* node);
+Node* ExtractSmallest(vector<Node*>& nodes);
+int Distance(Node* node1, Node* node2);
+bool Contains(vector<Node*>& nodes, Node* node);
+void PrintShortestRouteTo(Node* destination);
+
+vector<Node*> nodes;
+vector<Edge*> edges;
+
+class Node {
+   public:
+  Node(char id)
+    : id(id), previous(NULL), distanceFromStart(INT_MAX) {
+    nodes.push_back(this);
+  }
+
+   public:
+  char id;
+  Node* previous;
+  int distanceFromStart;
+};
+
+class Edge {
+   public:
+  Edge(Node* node1, Node* node2, int distance)
+    : node1(node1), node2(node2), distance(distance) {
+    edges.push_back(this);
+  }
+  bool Connects(Node* node1, Node* node2) {
+    return (
+      (node1 == this->node1 &&
+       node2 == this->node2) ||
+      (node1 == this->node2 &&
+       node2 == this->node1));
+  }
+
+   public:
+  Node* node1;
+  Node* node2;
+  int distance;
+};
+
+///////////////////
+void DijkstrasTest() {
+  Node* a = new Node('a');
+  Node* b = new Node('b');
+  Node* c = new Node('c');
+  Node* d = new Node('d');
+  Node* e = new Node('e');
+  Node* f = new Node('f');
+  Node* g = new Node('g');
+
+  Edge* e1 = new Edge(a, c, 1);
+  Edge* e2 = new Edge(a, d, 2);
+  Edge* e3 = new Edge(b, c, 2);
+  Edge* e4 = new Edge(c, d, 1);
+  Edge* e5 = new Edge(b, f, 3);
+  Edge* e6 = new Edge(c, e, 3);
+  Edge* e7 = new Edge(e, f, 2);
+  Edge* e8 = new Edge(d, g, 1);
+  Edge* e9 = new Edge(g, f, 1);
+
+  a->distanceFromStart = 0;  // set start node
+  Dijkstras();
+  PrintShortestRouteTo(f);
+}
+
+///////////////////
+
+void Dijkstras() {
+  while (nodes.size() > 0) {
+    Node* smallest = ExtractSmallest(nodes);
+    vector<Node*>* adjacentNodes =
+      AdjacentRemainingNodes(smallest);
+
+    const int size = adjacentNodes->size();
+    for (int i = 0; i < size; ++i) {
+      Node* adjacent = adjacentNodes->at(i);
+      int distance = Distance(smallest, adjacent) +
+               smallest->distanceFromStart;
+
+      if (distance < adjacent->distanceFromStart) {
+        adjacent->distanceFromStart = distance;
+        adjacent->previous = smallest;
+      }
+    }
+    delete adjacentNodes;
+  }
+}
+
+// Find the node with the smallest distance,
+// remove it, and return it.
+Node* ExtractSmallest(vector<Node*>& nodes) {
+  int size = nodes.size();
+  if (size == 0) return NULL;
+  int smallestPosition = 0;
+  Node* smallest = nodes.at(0);
+  for (int i = 1; i < size; ++i) {
+    Node* current = nodes.at(i);
+    if (current->distanceFromStart <
+      smallest->distanceFromStart) {
+      smallest = current;
+      smallestPosition = i;
+    }
+  }
+  nodes.erase(nodes.begin() + smallestPosition);
+  return smallest;
+}
+
+// Return all nodes adjacent to 'node' which are still
+// in the 'nodes' collection.
+vector<Node*>* AdjacentRemainingNodes(Node* node) {
+  vector<Node*>* adjacentNodes = new vector<Node*>();
+  const int size = edges.size();
+  for (int i = 0; i < size; ++i) {
+    Edge* edge = edges.at(i);
+    Node* adjacent = NULL;
+    if (edge->node1 == node) {
+      adjacent = edge->node2;
+    } else if (edge->node2 == node) {
+      adjacent = edge->node1;
+    }
+    if (adjacent && Contains(nodes, adjacent)) {
+      adjacentNodes->push_back(adjacent);
+    }
+  }
+  return adjacentNodes;
+}
+
+// Return distance between two connected nodes
+int Distance(Node* node1, Node* node2) {
+  const int size = edges.size();
+  for (int i = 0; i < size; ++i) {
+    Edge* edge = edges.at(i);
+    if (edge->Connects(node1, node2)) {
+      return edge->distance;
+    }
+  }
+  return -1;  // should never happen
+}
+
+// Does the 'nodes' vector contain 'node'
+bool Contains(vector<Node*>& nodes, Node* node) {
+  const int size = nodes.size();
+  for (int i = 0; i < size; ++i) {
+    if (node == nodes.at(i)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+///////////////////
+
+void PrintShortestRouteTo(Node* destination) {
+  Node* previous = destination;
+  cout << "Distance from start: "
+     << destination->distanceFromStart << endl;
+  while (previous) {
+    cout << previous->id << " ";
+    previous = previous->previous;
+  }
+  cout << endl;
+}
+
+// these two not needed
+vector<Edge*>* AdjacentEdges(vector<Edge*>& Edges, Node* node);
+void RemoveEdge(vector<Edge*>& Edges, Edge* edge);
+
+vector<Edge*>* AdjacentEdges(vector<Edge*>& edges, Node* node) {
+  vector<Edge*>* adjacentEdges = new vector<Edge*>();
+
+  const int size = edges.size();
+  for (int i = 0; i < size; ++i) {
+    Edge* edge = edges.at(i);
+    if (edge->node1 == node) {
+      cout << "adjacent: " << edge->node2->id << endl;
+      adjacentEdges->push_back(edge);
+    } else if (edge->node2 == node) {
+      cout << "adjacent: " << edge->node1->id << endl;
+      adjacentEdges->push_back(edge);
+    }
+  }
+  return adjacentEdges;
+}
+
+void RemoveEdge(vector<Edge*>& edges, Edge* edge) {
+  vector<Edge*>::iterator it;
+  for (it = edges.begin(); it < edges.end(); ++it) {
+    if (*it == edge) {
+      edges.erase(it);
+      return;
+    }
+  }
+}
+
+    </code></pre>
+  </details>
+  
+   
+  <details>
+    <summary>Java Code</summary>
+    <pre><code>
+
+# Dijkstra's Algorithm in Python
+
+
+import sys
+
+# Providing the graph
+vertices = [[0, 0, 1, 1, 0, 0, 0],
+            [0, 0, 1, 0, 0, 1, 0],
+            [1, 1, 0, 1, 1, 0, 0],
+            [1, 0, 1, 0, 0, 0, 1],
+            [0, 0, 1, 0, 0, 1, 0],
+            [0, 1, 0, 0, 1, 0, 1],
+            [0, 0, 0, 1, 0, 1, 0]]
+
+edges = [[0, 0, 1, 2, 0, 0, 0],
+         [0, 0, 2, 0, 0, 3, 0],
+         [1, 2, 0, 1, 3, 0, 0],
+         [2, 0, 1, 0, 0, 0, 1],
+         [0, 0, 3, 0, 0, 2, 0],
+         [0, 3, 0, 0, 2, 0, 1],
+         [0, 0, 0, 1, 0, 1, 0]]
+
+# Find which vertex is to be visited next
+def to_be_visited():
+    global visited_and_distance
+    v = -10
+    for index in range(num_of_vertices):
+        if visited_and_distance[index][0] == 0 \
+            and (v < 0 or visited_and_distance[index][1] <=
+                 visited_and_distance[v][1]):
+            v = index
+    return v
+
+
+num_of_vertices = len(vertices[0])
+
+visited_and_distance = [[0, 0]]
+for i in range(num_of_vertices-1):
+    visited_and_distance.append([0, sys.maxsize])
+
+for vertex in range(num_of_vertices):
+
+    # Find next vertex to be visited
+    to_visit = to_be_visited()
+    for neighbor_index in range(num_of_vertices):
+
+        # Updating new distances
+        if vertices[to_visit][neighbor_index] == 1 and \
+                visited_and_distance[neighbor_index][0] == 0:
+            new_distance = visited_and_distance[to_visit][1] \
+                + edges[to_visit][neighbor_index]
+            if visited_and_distance[neighbor_index][1] > new_distance:
+                visited_and_distance[neighbor_index][1] = new_distance
+        
+        visited_and_distance[to_visit][0] = 1
+
+i = 0
+
+# Printing the distance
+for distance in visited_and_distance:
+    print("Distance of ", chr(ord('a') + i),
+          " from source vertex: ", distance[1])
+    i = i + 1
+
+    </code></pre>
+  </details>
+ 
+</section>
+
+</body>
+<script>let carouselIndices = {};
+
+function moveCarousel(trackId, direction) {
+  const track = document.getElementById(trackId);
+  const slides = track.querySelectorAll("img");
+  const slideWidth = slides[0].offsetWidth;
+
+  if (!carouselIndices[trackId]) carouselIndices[trackId] = 0;
+  let index = carouselIndices[trackId] + direction;
+
+  if (index < 0) index = slides.length - 1;
+  if (index >= slides.length) index = 0;
+
+  track.style.transform = `translateX(-${slideWidth * index}px)`;
+  carouselIndices[trackId] = index;
+}
+</script>
+</html>
+
+

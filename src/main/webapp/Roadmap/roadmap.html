@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DSA Roadmap</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #eef2f3;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #007acc, #005fa3);
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+      font-size: 2.2em;
+      animation: fadeInDown 1s ease;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .roadmap-section {
+      background: white;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      animation: slideUp 1s ease;
+      transition: all 0.3s ease;
+    }
+
+    .section-header {
+      background: #007acc;
+      color: white;
+      padding: 15px 20px;
+      font-size: 1.3em;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-header:hover {
+      background: #0064b0;
+    }
+
+    .section-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.5s ease;
+      padding: 0 20px;
+      background-color: #f9f9f9;
+    }
+
+    .section-content ul {
+      margin: 15px 0;
+      padding-left: 20px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .section-content.open {
+      max-height: 300px;
+      padding: 15px 20px;
+    }
+
+    .section-content.open ul {
+      opacity: 1;
+    }
+
+    .timeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 40px;
+      justify-content: center;
+    }
+
+    .timeline-item {
+      background: #007acc;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 180px;
+      animation: fadeIn 1s ease-in-out;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-5px);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .arrow {
+      font-size: 1.1em;
+      transition: transform 0.3s ease;
+    }
+
+    .rotate {
+      transform: rotate(90deg);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  🧠 DSA Roadmap with Timeline
+</header>
+
+<div class="container">
+  <div class="timeline">
+    <div class="timeline-item">Week 1: Basics</div>
+    <div class="timeline-item">Week 2: Arrays & Strings</div>
+    <div class="timeline-item">Week 3: Linked Lists</div>
+    <div class="timeline-item">Week 4: Stacks & Queues</div>
+    <div class="timeline-item">Week 5: Hashing</div>
+    <div class="timeline-item">Week 6: Backtracking</div>
+    <div class="timeline-item">Week 7: Trees</div>
+    <div class="timeline-item">Week 8: Graphs</div>
+    <div class="timeline-item">Week 9: DP</div>
+    <div class="timeline-item">Week 10: Practice</div>
+  </div>
+
+  <!-- Section Template -->
+  <div class="roadmap-section">
+    <div class="section-header" onclick="toggleSection(this)">
+      1. Programming Basics (7 Days)
+      <span class="arrow">▶</span>
+    </div>
+    <div class="section-content">
+      <ul>
+        <li>Variables, Data Types</li>
+        <li>Loops and Conditionals</li>
+        <li>Functions and Recursion</li>
+        <li>Time & Space Complexity</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="roadmap-section">
+    <div class="section-header" onclick="toggleSection(this)">
+      2. Arrays & Strings (10 Days)
+      <span class="arrow">▶</span>
+    </div>
+    <div class="section-content">
+      <ul>
+        <li>Array Manipulations</li>
+        <li>Sliding Window</li>
+        <li>Two Pointer Approach</li>
+        <li>String Reversals and Substrings</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="roadmap-section">
+    <div class="section-header" onclick="toggleSection(this)">
+      3. Linked Lists (8 Days)
+      <span class="arrow">▶</span>
+    </div>
+    <div class="section-content">
+      <ul>
+        <li>Singly & Doubly Linked List</li>
+        <li>Reversals</li>
+        <li>Cycle Detection</li>
+        <li>Merge Two Lists</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Add more sections as needed -->
+</div>
+
+<script>
+  function toggleSection(header) {
+    const content = header.nextElementSibling;
+    const arrow = header.querySelector('.arrow');
+
+    content.classList.toggle('open');
+    arrow.classList.toggle('rotate');
+  }
+</script>
+
+</body>
+</html>
